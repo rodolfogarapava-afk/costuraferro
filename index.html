@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Costura Ferro</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f3ee;
+      --panel: #ffffff;
+      --ink: #1d2428;
+      --muted: #637075;
+      --line: #d8dedb;
+      --accent: #176b5b;
+      --accent-strong: #0f4d42;
+      --danger: #a43c32;
+      --soft: #edf6f3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .status {
+      min-width: 190px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .status[data-kind="busy"] {
+      color: var(--accent-strong);
+      background: var(--soft);
+      border-color: #b7d8cf;
+    }
+
+    .status[data-kind="error"] {
+      color: var(--danger);
+      border-color: #e0b5ae;
+      background: #fff3f1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+      gap: 18px;
+      align-items: start;
+    }
+
+    form,
+    .preview {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px 12px;
+      color: var(--ink);
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      padding: 9px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-strong);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: .62;
+    }
+
+    .media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #fafafa;
+      color: var(--muted);
+      text-align: center;
+      padding: 14px;
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .links {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .links a {
+      color: var(--accent-strong);
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: min(100% - 20px, 980px);
+        padding: 18px 0;
+      }
+
+      header,
+      .grid,
+      .row {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      header {
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Costura Ferro</h1>
+      <div id="status" class="status">Pronto</div>
+    </header>
+
+    <div class="grid">
+      <form id="form">
+        <div class="field">
+          <label for="photo">Imagem</label>
+          <input id="photo" name="photo" type="file" accept="image/*" required>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="customerName">Nome</label>
+            <input id="customerName" name="customerName" autocomplete="name" value="Syxcck" required>
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" inputmode="tel" value="66996123123" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="answer1">Quem é a estrela que brilha no céu hoje?</label>
+          <input id="answer1" name="answer1" value="Minha Mãe" required>
+        </div>
+
+        <div class="field">
+          <label for="answer2">Qual é a lembrança que mais aquece o seu coração?</label>
+          <textarea id="answer2" name="answer2" required>O sorriso contagiante.</textarea>
+        </div>
+
+        <div class="field">
+          <label for="answer3">Onde você deseja guardar esta Recordação de Luz?</label>
+          <textarea id="answer3" name="answer3" required>No meu celular, para ver quando a saudade apertar.</textarea>
+        </div>
+
+        <button id="submitButton" type="submit">Gerar imagem</button>
+      </form>
+
+      <section class="preview" aria-live="polite">
+        <div id="media" class="media">Resultado</div>
+        <div id="links" class="links"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://uqntcjhkvyvytgwdudtz.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxbnRjamhrdnl2eXRnd2R1ZHR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEwNjM4OTUsImV4cCI6MjA3NjYzOTg5NX0.wYfc_b26MGXYN1k5jxhJ_uLmuwrfRj3H37HIQ2HPPDw";
+    const BUCKET = "photos";
+    const FOLDER = "jesus_homenagem";
+
+    const form = document.querySelector("#form");
+    const statusBox = document.querySelector("#status");
+    const submitButton = document.querySelector("#submitButton");
+    const media = document.querySelector("#media");
+    const links = document.querySelector("#links");
+
+    function setStatus(message, kind = "") {
+      statusBox.textContent = message;
+      statusBox.dataset.kind = kind;
+    }
+
+    function safeFileName(name) {
+      return name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9._-]/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "")
+        .toLowerCase() || "imagem.png";
+    }
+
+    function headers(extra = {}) {
+      return {
+        apikey: SUPABASE_ANON_KEY,
+        authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        ...extra,
+      };
+    }
+
+    async function uploadImage(file) {
+      const filePath = `${FOLDER}/${Date.now()}_${safeFileName(file.name)}`;
+      const uploadUrl = `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${filePath}`;
+
+      const response = await fetch(uploadUrl, {
+        method: "POST",
+        headers: headers({
+          "content-type": file.type || "application/octet-stream",
+          "x-upsert": "false",
+        }),
+        body: file,
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Upload falhou (${response.status}): ${errorText}`);
+      }
+
+      return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${filePath}`;
+    }
+
+    async function processImage(imageUrl, values) {
+      const answers = {
+        "Quem é a estrela que brilha no céu hoje?": values.answer1,
+        [`Qual é a lembrança de ${values.customerName} que mais aquece o seu coração?`]: values.answer2,
+        "Onde você deseja guardar esta Recordação de Luz?": values.answer3,
+      };
+
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/process-homenagem`, {
+        method: "POST",
+        headers: headers({
+          "content-type": "application/json",
+        }),
+        body: JSON.stringify({
+          imageUrl,
+          answers,
+          customerName: values.customerName,
+          whatsapp: values.whatsapp,
+        }),
+      });
+
+      const data = await response.json().catch(async () => ({
+        raw: await response.text(),
+      }));
+
+      if (!response.ok || !data.success) {
+        throw new Error(`Processamento falhou (${response.status}): ${JSON.stringify(data)}`);
+      }
+
+      return data;
+    }
+
+    function renderResult(imageUrl, processedUrl, homenagemId) {
+      media.innerHTML = "";
+      const image = document.createElement("img");
+      image.src = processedUrl;
+      image.alt = "Imagem gerada";
+      media.appendChild(image);
+
+      links.innerHTML = `
+        <a href="${processedUrl}" target="_blank" rel="noopener">Imagem gerada</a>
+        <a href="${imageUrl}" target="_blank" rel="noopener">Imagem enviada</a>
+        <span>ID: ${homenagemId}</span>
+      `;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const file = data.get("photo");
+
+      if (!file || !file.size) {
+        setStatus("Selecione a imagem", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      links.innerHTML = "";
+      media.textContent = "Processando";
+
+      try {
+        setStatus("Enviando imagem", "busy");
+        const imageUrl = await uploadImage(file);
+
+        setStatus("Gerando IA", "busy");
+        const result = await processImage(imageUrl, {
+          customerName: String(data.get("customerName")).trim(),
+          whatsapp: String(data.get("whatsapp")).trim(),
+          answer1: String(data.get("answer1")).trim(),
+          answer2: String(data.get("answer2")).trim(),
+          answer3: String(data.get("answer3")).trim(),
+        });
+
+        renderResult(imageUrl, result.data.processedUrl, result.homenagemId);
+        setStatus("Concluído");
+      } catch (error) {
+        console.error(error);
+        media.textContent = "Erro";
+        setStatus(error.message, "error");
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
